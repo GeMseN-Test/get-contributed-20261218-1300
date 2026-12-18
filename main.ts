@@ -24,7 +24,10 @@ if (!Array.isArray(bounties) || bounties.length === 0) {
   throw new Error("BOUNTY.json must carry a non-empty bounties list");
 }
 for (const entry of bounties) {
-  if (typeof entry !== "string" || !entry.startsWith("https://make.fun/bounty/")) {
+  if (
+    typeof entry !== "string" ||
+    !/^https:\/\/make\.fun\/bounty\/[a-z0-9][a-z0-9-]*$/.test(entry)
+  ) {
     throw new Error(`BOUNTY.json entry is not a make.fun bounty URL: ${String(entry)}`);
   }
 }
